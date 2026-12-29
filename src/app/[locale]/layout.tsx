@@ -8,6 +8,7 @@ import {CommonProvider} from '~/context/common-context';
 import {NextAuthProvider} from '~/context/next-auth-context';
 import {GoogleAnalytics} from '@next/third-parties/google'
 import {getAuthText, getCommonText, getMenuText} from "~/configs/languageText";
+import {SITE_DESCRIPTION, SITE_NAME, SITE_URL} from "~/configs/site";
 
 const inter = Inter({subsets: ['latin']});
 
@@ -35,6 +36,21 @@ export default async function LocaleLayout({
   const authText = await getAuthText();
   const menuText = await getMenuText();
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    alternateName: SITE_NAME,
+    url: `${SITE_URL}/`,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'en',
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+
   return (
     <html lang={locale} dir={locale == 'ar' ? 'rtl' : 'ltr'}>
     {
@@ -45,10 +61,19 @@ export default async function LocaleLayout({
         :
         null
     }
-    <head>
-      <script src="https://accounts.google.com/gsi/client" async defer></script>
-    </head>
+    {
+      process.env.NEXT_PUBLIC_CHECK_GOOGLE_LOGIN != '0' ?
+        <head>
+          <script src="https://accounts.google.com/gsi/client" async defer></script>
+        </head>
+        :
+        null
+    }
     <body suppressHydrationWarning={true} className={clsx(inter.className, 'flex flex-col background-div')}>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{__html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c')}}
+    />
     <NextAuthProvider>
       <CommonProvider
         commonText={commonText}

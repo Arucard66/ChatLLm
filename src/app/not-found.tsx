@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="mt-6 text-base leading-7 text-gray-600">Sorry, we couldn’t find the page you’re looking for.</p>
         <div className="mt-10 flex items-center justify-center gap-x-6">
           <a
-            href={process.env.NEXT_PUBLIC_SITE_URL}
+            href="/"
             className="rounded-md bg-[#ffa11b] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#f05011] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Go back home

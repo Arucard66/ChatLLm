@@ -7,6 +7,7 @@ import {useCommonContext} from "~/context/common-context";
 import Markdown from "react-markdown";
 import {getLinkHref} from "~/utils/buildLink";
 import remarkGfm from "remark-gfm";
+import {SITE_NAME} from "~/configs/site";
 
 const PageComponent = ({
                          locale = '',
@@ -38,7 +39,7 @@ const PageComponent = ({
   return (
     <>
       <HeadInfo
-        title={detail.title + ' | ' + process.env.NEXT_PUBLIC_DOMAIN_NAME}
+        title={detail.title + ' | ' + SITE_NAME}
         description={chatText.description}
         locale={locale}
         page={pagePath}
@@ -57,35 +58,11 @@ const PageComponent = ({
               <h1 className="mb-4 text-2xl font-bold md:text-4xl">{detail.title}</h1>
               <h2 className="text-xl text-gray-500">
                 {chatText.chatWithBegin}
-                {
-                  chatText.chatWithOrder == "0" ?
-                    <a href={getLinkHref(locale, '')}
-                       title={process.env.NEXT_PUBLIC_A_TITLE_TEXT}
-                       className={"cursor-pointer main-color-0 hover:text-blue-600"}>
-                      GPT
-                    </a>
-                    :
-                    <a href={getLinkHref(locale, '')}
-                       title={process.env.NEXT_PUBLIC_A_TITLE_TEXT}
-                       className={"cursor-pointer main-color-1 hover:text-blue-600"}>
-                      ChatLLM
-                    </a>
-                }
-                {chatText.chatWithMiddle}
-                {
-                  chatText.chatWithOrder == "1" ?
-                    <a href={getLinkHref(locale, '')}
-                       title={process.env.NEXT_PUBLIC_A_TITLE_TEXT}
-                       className={"cursor-pointer main-color-0 hover:text-blue-600"}>
-                      GPT
-                    </a>
-                    :
-                    <a href={getLinkHref(locale, '')}
-                       title={process.env.NEXT_PUBLIC_A_TITLE_TEXT}
-                       className={"cursor-pointer main-color-1 hover:text-blue-600"}>
-                      ChatLLM
-                    </a>
-                }
+                <a href={getLinkHref(locale, '')}
+                   title={SITE_NAME}
+                   className={"cursor-pointer main-color-1 hover:text-blue-600"}>
+                  {SITE_NAME}
+                </a>
                 {chatText.chatWithEnd}
               </h2>
             </div>

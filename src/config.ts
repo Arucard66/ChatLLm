@@ -1,6 +1,6 @@
 import {Pathnames} from 'next-intl/navigation';
 
-export const locales = ['en', 'zh'] as const;
+export const locales = ['en'] as const;
 
 export const languages = [
   {
@@ -8,12 +8,6 @@ export const languages = [
     lang: "en",
     language: "English",
     languageInChineseSimple: "英语"
-  },
-  {
-    code: "zh-CN",
-    lang: "zh",
-    language: "简体中文",
-    languageInChineseSimple: "简体中文"
   }
 ]
 
@@ -46,4 +40,4 @@ export const getLanguageByLang = (lang) => {
 }
 
 
-export const langCode = ['en', 'zh'];
+export const langCode = ['en'];

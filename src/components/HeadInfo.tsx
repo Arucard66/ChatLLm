@@ -1,5 +1,6 @@
-import {getLanguageByLang, langCode, languages, languagesEn} from "~/config";
-import {Fragment, useState} from "react";
+import {getLanguageByLang, languages, languagesEn} from "~/config";
+import {SITE_NAME, SITE_URL} from "~/configs/site";
+import {Fragment} from "react";
 
 const HeadInfo = ({
                     locale,
@@ -11,62 +12,42 @@ const HeadInfo = ({
                     chatDetail = {language: ""}
                   }) => {
 
-  const [languageListResult] = useState(
-    process.env.NEXT_PUBLIC_SHOW_LANGUAGE != '0' ? languageList : languagesEn
-  );
+  const languageListResult = process.env.NEXT_PUBLIC_SHOW_LANGUAGE != '0' ? languageList : languagesEn;
+
+  const pageUrl = page ? `${SITE_URL}/${page}` : `${SITE_URL}/`;
 
   return (
     <>
       <title>{title}</title>
       <meta name="description" content={description}/>
+      <meta name="robots" content="index, follow"/>
+      <meta property="og:site_name" content={SITE_NAME}/>
+      <meta property="og:type" content="website"/>
+      <meta property="og:title" content={title}/>
+      <meta property="og:description" content={description}/>
+      <meta property="og:url" content={pageUrl}/>
+      <meta name="twitter:card" content="summary"/>
+      <meta name="twitter:title" content={title}/>
+      <meta name="twitter:description" content={description}/>
       {
         !isChatDetail && languageListResult.map((item) => {
           const currentPage = page;
-          let hrefLang = item.code;
-
+          const hrefLang = item.code;
           if (item.lang == 'en') {
-            if (currentPage) {
-              const href = `${process.env.NEXT_PUBLIC_SITE_URL}/${currentPage}`;
-              return <Fragment key={href + 0}>
-                  <link rel="alternate" hrefLang={'x-default'} href={href}/>
-                  <link rel="alternate" hrefLang={hrefLang} href={href}/>
-              </Fragment>
-            } else {
-              const href = `${process.env.NEXT_PUBLIC_SITE_URL}/`;
-              return <Fragment key={href + 1}>
-                <link rel="alternate" hrefLang={'x-default'} href={href}/>
-                <link rel="alternate" hrefLang={hrefLang} href={href}/>
-              </Fragment>
-            }
-          } else {
-            if (currentPage) {
-              const href = `${process.env.NEXT_PUBLIC_SITE_URL}/${item.lang}/${currentPage}`;
-              return <link key={href + 2} rel="alternate" hrefLang={hrefLang} href={href}/>
-            } else {
-              const href = `${process.env.NEXT_PUBLIC_SITE_URL}/${item.lang}`;
-              return <link key={href + 3} rel="alternate" hrefLang={hrefLang} href={href}/>
-            }
+            const href = currentPage ? `${SITE_URL}/${currentPage}` : `${SITE_URL}/`;
+            return <Fragment key={href + 0}>
+              <link rel="alternate" hrefLang={'x-default'} href={href}/>
+              <link rel="alternate" hrefLang={hrefLang} href={href}/>
+            </Fragment>
           }
+          const href = currentPage ? `${SITE_URL}/${item.lang}/${currentPage}` : `${SITE_URL}/${item.lang}`;
+          return <link key={href + 2} rel="alternate" hrefLang={hrefLang} href={href}/>
         })
       }
       {
         !isChatDetail && languageListResult.map((item) => {
-          const currentPage = page;
-          let hrefLang = item.code;
-          let href: string;
-          if (currentPage) {
-            href = `${process.env.NEXT_PUBLIC_SITE_URL}/${item.lang}/${currentPage}`;
-            if (item.lang == 'en') {
-              href = `${process.env.NEXT_PUBLIC_SITE_URL}/${currentPage}`;
-            }
-          } else {
-            href = `${process.env.NEXT_PUBLIC_SITE_URL}/${item.lang}`;
-            if (item.lang == 'en') {
-              href = `${process.env.NEXT_PUBLIC_SITE_URL}/`;
-            }
-          }
           if (locale == item.lang) {
-            return <link key={href + 'canonical'} rel="canonical" hrefLang={hrefLang} href={href}/>
+            return <link key={pageUrl + 'canonical'} rel="canonical" hrefLang={item.code} href={pageUrl}/>
           }
         })
       }
@@ -75,32 +56,23 @@ const HeadInfo = ({
         isChatDetail ?
           chatDetail.language == 'en' ?
             <>
-              <link rel="alternate" hrefLang={'x-default'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
-              <link rel="alternate" hrefLang={'en-US'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
+              <link rel="alternate" hrefLang={'x-default'} href={`${SITE_URL}/${page}`}/>
+              <link rel="alternate" hrefLang={'en-US'} href={`${SITE_URL}/${page}`}/>
             </>
             :
-            langCode.indexOf(chatDetail.language) == -1 ?
-              <>
-                <link rel="alternate" hrefLang={'x-default'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
-                <link rel="alternate" hrefLang={'en-US'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
-              </>
-              :
-              <>
-                <link rel="alternate" hrefLang={'x-default'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${chatDetail.language}/${page}`}/>
-                <link rel="alternate" hrefLang={getLanguageByLang(chatDetail.language).code} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${chatDetail.language}/${page}`}/>
-              </>
+            <>
+              <link rel="alternate" hrefLang={'x-default'} href={`${SITE_URL}/${page}`}/>
+              <link rel="alternate" hrefLang={'en-US'} href={`${SITE_URL}/${page}`}/>
+            </>
           :
           null
       }
       {
         isChatDetail ?
           chatDetail.language == 'en' ?
-            <link rel="canonical" hrefLang={'en-US'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
+            <link rel="canonical" hrefLang={'en-US'} href={`${SITE_URL}/${page}`}/>
             :
-            langCode.indexOf(chatDetail.language) == -1 ?
-              <link rel="canonical" hrefLang={'en-US'} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${page}`}/>
-              :
-              <link rel="canonical" hrefLang={getLanguageByLang(chatDetail.language).code} href={`${process.env.NEXT_PUBLIC_SITE_URL}/${chatDetail.language}/${page}`}/>
+            <link rel="canonical" hrefLang={getLanguageByLang(chatDetail.language).code} href={`${SITE_URL}/${page}`}/>
           :
           null
       }

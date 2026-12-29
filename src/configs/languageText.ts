@@ -1,4 +1,11 @@
 import {getTranslations} from "next-intl/server";
+import {SITE_NAME} from "~/configs/site";
+import {
+  PRIVACY_POLICY_DESCRIPTION,
+  PRIVACY_POLICY_MD,
+  TERMS_OF_SERVICE_DESCRIPTION,
+  TERMS_OF_SERVICE_MD
+} from "~/configs/legalContent";
 
 export const getIndexPageText = async () => {
   const tIndex = await getTranslations('IndexPageText');
@@ -56,29 +63,28 @@ export const getMenuText = async () => {
     header1: tMenu('header1'),
     footerLegal: tMenu('footerLegal'),
     footerLegal0: tMenu('footerLegal0'),
-    footerLegal1: tMenu('footerLegal1')
+    footerLegal1: tMenu('footerLegal1'),
+    footerContact: tMenu('footerContact')
   }
 }
 
 
 export const getPrivacyPolicyText = async () => {
-  const tPrivacyPolicy = await getTranslations('PrivacyPolicyText');
   return {
-    title: tPrivacyPolicy('title') + ' | ' + process.env.NEXT_PUBLIC_WEBSITE_NAME,
-    description: tPrivacyPolicy('description'),
-    h1Text: tPrivacyPolicy('h1Text'),
-    detailText: tPrivacyPolicy('detailText'),
+    title: 'Privacy Policy | ' + SITE_NAME,
+    description: PRIVACY_POLICY_DESCRIPTION,
+    h1Text: 'Privacy Policy',
+    detailText: PRIVACY_POLICY_MD,
   }
 }
 
 
 export const getTermsOfServiceText = async () => {
-  const tTermsOfService = await getTranslations('TermsOfServiceText');
   return {
-    title: tTermsOfService('title') + ' | ' + process.env.NEXT_PUBLIC_WEBSITE_NAME,
-    description: tTermsOfService('description'),
-    h1Text: tTermsOfService('h1Text'),
-    detailText: tTermsOfService('detailText'),
+    title: 'Terms of Service | ' + SITE_NAME,
+    description: TERMS_OF_SERVICE_DESCRIPTION,
+    h1Text: 'Terms of Service',
+    detailText: TERMS_OF_SERVICE_MD,
   }
 }
 
